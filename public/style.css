@@ -139,8 +139,8 @@ summary { cursor: pointer }
 .calendar-day[aria-current=date] { border-color:#a9bdd0 }
 .calendar-day[aria-pressed=true] { background:var(--navy); color:white }
 
-body { padding:clamp(88px,12vh,144px) 28px 30px;background:linear-gradient(180deg,#7799c7,#b2c8ee) fixed }
-.shell { position:relative;max-width:1280px;min-height:0;height:clamp(550px,calc(100dvh - clamp(88px,12vh,144px) - 30px),850px);border:0;border-radius:12px;background:#f0f5fd;box-shadow:0 0 0 7px #ffffff55,0 24px 60px #253c6538 }
+body { padding:0;background:#f0f5fd }
+.shell { position:relative;width:100%;max-width:none;min-height:0;height:100dvh;border:0;border-radius:0;background:#f0f5fd;box-shadow:none }
 .workspace-main { display:flex;flex:1;min-width:0;min-height:0;flex-direction:column }
 #main { min-height:0;overflow:auto;overscroll-behavior:contain }
 #sidebar { width:110px;padding:24px 10px 15px;background:#fcfdff;overflow:auto }
@@ -169,8 +169,7 @@ body { padding:clamp(88px,12vh,144px) 28px 30px;background:linear-gradient(180de
   .workspace-tools:has([data-open-drawer=right][hidden]) { display:none }
 }
 @media(max-width:680px) {
-  body { padding:64px 14px 15px }
-  .shell { display:flex;height:max(530px,calc(100dvh - 79px)) }
+  .shell { display:flex }
   #sidebar { position:absolute;z-index:4;inset:0 auto 0 0;visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s }
   [data-drawer=left] #sidebar { visibility:visible;transform:none }
   [data-open-drawer=left],#sidebar .drawer-close { display:inline-block }

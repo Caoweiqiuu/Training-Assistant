@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>养老机构服务AI培训助手</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><div class="shell">
+<aside id="sidebar" hidden>
+  <button class="drawer-close" type="button" data-close-drawer>关闭</button>
+  <div class="brand"><b role="img" aria-label="养老机构服务AI培训助手标志"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true"><path d="M5 14.5c4.1-.6 7.7.5 11 3.2 3.3-2.7 6.9-3.8 11-3.2v9.7c-4.1-.7-7.7.3-11 2.8-3.3-2.5-6.9-3.5-11-2.8z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 20v6.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M16 14.5l-4.5-4.3c-3-2.9 1.5-6.8 4.5-3.4 3-3.4 7.5.5 4.5 3.4z" fill="#abe7d8"/></svg></b></div>
+  <nav id="nav" aria-label="功能导航"></nav><div class="profile"><span id="identity"></span><button id="logout" type="button">退出</button></div>
+</aside>
+<div class="workspace-main">
+  <div class="workspace-tools" hidden><button type="button" data-open-drawer="left" aria-controls="sidebar" aria-expanded="false">导航</button><button type="button" data-open-drawer="right" aria-controls="recent" aria-expanded="false">最近培训</button></div>
+  <main id="main" tabindex="-1" aria-label="培训助手"><p>正在加载…</p></main>
+</div>
+<aside id="recent" aria-labelledby="recent-title" hidden>
+  <button class="drawer-close" type="button" data-close-drawer>关闭</button>
+  <h2 id="recent-title">最近培训</h2><div id="recent-list"></div>
+</aside>
+<button class="drawer-overlay" type="button" data-close-drawer aria-label="关闭侧栏" hidden></button>
+</div></body></html>

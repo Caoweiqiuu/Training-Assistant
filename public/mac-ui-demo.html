@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>养老机构服务AI培训助手 · 界面预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#203043;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#eaf0f6;min-height:100vh}
+button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #377be8;outline-offset:3px}
+.preview{max-width:1280px;margin:auto;padding:clamp(88px, 12vh, 144px) 30px 38px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.preview-head strong{font-size:17px}
+.brand .mark{width:42px;height:42px;border-radius:13px;flex-shrink:0;background:linear-gradient(145deg,#356baa,#244b7d);box-shadow:0 3px 8px #183e6f29}
+.brand .mark svg{display:block;width:30px;height:30px}
+.switch{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#dce5ef;border-radius:12px}
+.switch button{border:0;background:transparent;padding:7px 12px;border-radius:8px;white-space:nowrap}.switch [aria-pressed=true]{background:white;box-shadow:0 1px 5px #25466824}
+.window{--accent:#245dce;--tint:#eaf1ff;--surface:#fff;--line:#e4e9f1;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:50px 1fr;min-height:680px;background:var(--surface);border:1px solid #fff;border-radius:21px;overflow:hidden;box-shadow:0 24px 70px #26426823}
+.titlebar{grid-column:1/-1;display:flex;align-items:center;justify-content:center;position:relative;background:#f7f9fc;border-bottom:1px solid var(--line);font-size:13px;font-weight:650;color:#4e5e73}
+.lights{position:absolute;left:18px;display:flex;gap:7px}.lights i{width:11px;height:11px;border-radius:50%;background:#fd625b}.lights i:nth-child(2){background:#f9bc43}.lights i:nth-child(3){background:#34c754}
+aside{display:flex;flex-direction:column;padding:23px 15px;background:#f3f6fa;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin:0 8px 26px;font-weight:750}.brand small{display:block;color:#607186;font-weight:500}.mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:white}
+nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:9px;padding:9px 11px;background:transparent}nav button:hover{background:#e8edf5}nav [aria-current=page]{background:var(--tint);color:var(--accent);font-weight:700}
+.nav-icon{width:23px;text-align:center;font-size:17px}.account{margin-top:auto;padding:22px 9px 0;color:#56677e;font-size:13px}
+main{padding:42px 44px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,47px);line-height:1.16;letter-spacing:-.04em}h2{font-size:19px}main header p,.card p,.sub{color:#53657c}main header p{margin-top:9px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:25px 0 34px}
+.card{position:relative;display:grid;gap:7px;text-align:left;background:white;border:1px solid var(--line);border-radius:16px;padding:17px;min-height:134px}.card:hover,.course:hover{border-color:var(--accent)}.card strong{font-size:17px}.card p{font-size:13px}.badge{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--tint);color:var(--accent);font-weight:750}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.list-head select{border:1px solid var(--line);border-radius:8px;background:white;padding:5px 8px;font-size:13px}
+.courses{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}.course{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 92px 42px;gap:10px;align-items:center;text-align:left;padding:13px 15px;background:white;border:0}.course+.course{border-top:1px solid var(--line)}.course:hover{background:var(--tint)}.category{color:#516378;font-size:13px}.arrow{color:var(--accent);text-align:right}
+.panel{margin-top:25px;padding:22px;border:1px solid var(--line);border-radius:16px;background:white}.panel p{margin:9px 0}.panel input{font:inherit;width:min(100%,560px);padding:10px 12px;border:1px solid var(--line);border-radius:10px}.primary{border:0;border-radius:9px;background:var(--accent);color:white;padding:7px 13px}.option{display:block;margin:10px 0}.empty{padding:16px;color:#53657c}
+[data-look=glass]{--accent:#5140ae;--tint:#eee8ff;--surface:#f9f7fe;background:radial-gradient(ellipse at 92% 9%,#eee1ff 0,transparent 58%),#f8f6ff;grid-template-columns:174px minmax(0,1fr)}
+[data-look=glass] aside{background:#ffffff80;backdrop-filter:blur(20px)}[data-look=glass] .titlebar{background:#ffffff60}
+[data-look=glass] .cards{grid-template-columns:1.35fr 1fr;grid-template-rows:86px 86px;gap:10px}
+[data-look=glass] .card{min-height:0;gap:2px;grid-template-columns:35px 1fr;align-content:center;background:#ffffffa8;padding:12px 15px}
+[data-look=glass] .card:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:8px;background:linear-gradient(145deg,#5945b6,#674cbd);color:white}
+[data-look=glass] .card:first-child p{color:#fff}[data-look=glass] .card:not(:first-child) p{grid-column:2}[data-look=glass] .card:not(:first-child) .badge{grid-row:span 2}
+[data-look=dock]{--accent:#116858;--tint:#e0f4ee;--surface:#f5fbf9;grid-template-columns:minmax(0,1fr);grid-template-rows:50px 63px 1fr}
+[data-look=dock] aside{border-right:0;border-bottom:1px solid var(--line);padding:0 30px;flex-direction:row;align-items:center;justify-content:space-between;background:#eff8f5;gap:10px}
+[data-look=dock] .brand{margin:0}[data-look=dock] .brand small,[data-look=dock] .account,[data-look=dock] .nav-icon{display:none}
+[data-look=dock] nav{display:flex;gap:4px}[data-look=dock] main{max-width:1000px;width:100%;margin:auto}
+[data-look=dock] main header{text-align:center}[data-look=dock] .cards{text-align:left}[data-look=dock] .card{border-top:3px solid #8cc9bd}
+@media(max-width:780px){.preview{padding:64px 15px 15px}.preview-head{align-items:flex-start;flex-direction:column}.window,[data-look=glass]{grid-template-columns:65px minmax(0,1fr)}aside{padding:15px 8px}.brand{justify-content:center;margin:0 0 15px}.brand span:last-child,.account,nav button .label{display:none}nav button{justify-content:center;padding:8px}main{padding:27px 19px}[data-look=dock] aside{padding:0 10px}[data-look=dock] nav button .label{display:inline}[data-look=dock] .brand{display:none}[data-look=dock] nav{max-width:100%;overflow:auto;white-space:nowrap}}
+@media(max-width:535px){.cards,[data-look=glass] .cards{grid-template-columns:1fr;grid-template-rows:auto}.card{min-height:0;padding:12px}[data-look=glass] .card:first-child{grid-row:auto}.course{grid-template-columns:minmax(0,1fr) auto}.course .category{display:none}.list-head{align-items:flex-start;flex-direction:column}}
+.workspace-tools,.workspace-side,.workspace-close,.workspace-overlay{display:none}
+.course-search{display:flex;gap:8px;margin-bottom:12px}
+body:has([data-look=workspace]){background:linear-gradient(180deg,#7799c7,#b2c8ee)}
+[data-look=workspace]{--surface:#f0f5fd;--accent:#285a9b;--tint:#dce9fc;position:relative;grid-template-columns:108px minmax(0,1fr) 275px;grid-template-rows:minmax(0,1fr);height:clamp(530px,calc(100dvh - 185px),850px);min-height:0;border-radius:12px;box-shadow:0 0 0 7px #ffffff55,0 24px 60px #253c6538}
+[data-look=workspace] .titlebar{display:none}
+[data-look=workspace] aside{background:#fcfdff;padding:24px 10px}
+[data-look=workspace] .brand{margin:0 0 26px;justify-content:center}
+[data-look=workspace] .brand span:last-child,[data-look=workspace] .account{display:none}
+[data-look=workspace] nav button{flex-direction:column;justify-content:center;gap:4px;padding:8px 3px;font-size:12px}
+[data-look=workspace] nav .label{display:inline}
+[data-look=workspace] main{padding:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+[data-look=workspace] .workspace-content{padding:20px 28px 36px}
+[data-look=workspace] .workspace-tools{position:sticky;top:0;z-index:2;align-items:center;gap:7px;padding:13px 28px;background:#f0f5fd;transition:box-shadow .2s}
+[data-look=workspace] .workspace-tools.scrolled{background:#f9fbff;box-shadow:0 3px 12px #20304319}
+.workspace-search{flex:1;min-width:0;font:inherit;padding:9px 13px;border:1px solid #dfe7f3;border-radius:9px;background:white}
+.workspace-toggle{display:none}
+.workspace-toggle,.workspace-close{border:1px solid #dfe7f3;border-radius:8px;background:white;padding:7px 10px}
+[data-look=workspace] h1{font-size:clamp(26px,3.8vw,40px)}
+[data-look=workspace] .cards{margin-bottom:24px}
+[data-look=workspace] .card:nth-child(2) .badge{background:#dff0ec;color:#246858}
+[data-look=workspace] .card:nth-child(3) .badge{background:#ede5fe;color:#62499c}
+[data-look=workspace] .workspace-side{display:block;min-width:0;overflow:auto;padding:28px 18px;background:linear-gradient(155deg,#e1ebfb,#edf1f8);border-left:1px solid #dce5f2}
+.workspace-side h2{margin-bottom:10px}
+.workspace-side .side-course{display:block;width:100%;margin-bottom:8px;padding:10px 12px;background:#ffffffa8;text-align:left;border:1px solid #dde6f5;border-radius:9px}
+.workspace-side .side-course:hover{background:white}
+.side-course small{display:block;color:#546781;margin-top:3px}
+.workspace-overlay[hidden]{display:none!important}
+@media(max-width:1000px){
+  [data-look=workspace] .workspace-tools{display:flex}
+  [data-look=workspace]{grid-template-columns:96px minmax(0,1fr)}
+  [data-look=workspace] .workspace-side{visibility:hidden;position:absolute;inset:0 0 0 auto;z-index:4;width:min(290px,86%);transform:translateX(100%);transition:transform .2s,visibility .2s}
+  [data-look=workspace][data-drawer=right] .workspace-side{visibility:visible;transform:none}
+  [data-look=workspace] .right-toggle,[data-look=workspace] .workspace-side .workspace-close{display:inline-block}
+  [data-look=workspace][data-drawer] .workspace-overlay{display:block;position:absolute;inset:0;z-index:3;border:0;background:#20304355}
+}
+@media(max-width:680px){
+  [data-look=workspace]{grid-template-columns:minmax(0,1fr)}
+  [data-look=workspace] aside{visibility:hidden;position:absolute;inset:0 auto 0 0;z-index:4;width:118px;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+  [data-look=workspace][data-drawer=left] aside{visibility:visible;transform:none}
+  [data-look=workspace] .left-toggle,[data-look=workspace] aside .workspace-close{display:inline-block}
+  [data-look=workspace] .workspace-content,[data-look=workspace] .workspace-tools{padding-left:14px;padding-right:14px}
+}
+@media(prefers-reduced-motion:reduce){.workspace-side,[data-look=workspace] aside,.workspace-tools{transition:none!important}}
+main:has(.chat-view){padding:0;display:flex;flex-direction:column;min-height:0}
+[data-look=workspace] .workspace-content:has(.chat-view){padding:0;display:flex;flex:1;min-height:0}
+.chat-view{display:flex;flex:1;flex-direction:column;width:100%;height:100%;min-height:420px;max-height:calc(100dvh - 175px)}
+[data-look=workspace] .chat-view{min-height:0;max-height:none}
+.chat-top{padding:14px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.chat-log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:15px;padding:24px clamp(14px,5vw,45px);overscroll-behavior:contain}
+.chat-greeting{margin:auto;text-align:center;padding:12px 0}
+.chat-greeting .badge{margin:0 auto 12px}.chat-greeting p{color:#53657c;margin-top:8px}
+.chat-message{max-width:min(86%,680px);border-radius:16px;padding:11px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message.user{align-self:flex-end;background:var(--tint)}.chat-message.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.chat-compose{padding:12px clamp(14px,5vw,45px) 20px}
+.chat-box{padding:10px 12px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 4px 14px #253c650c}
+.chat-box textarea{font:inherit;width:100%;border:0;resize:vertical;min-height:42px;max-height:140px;padding:5px;color:inherit;background:transparent}
+.chat-box textarea:focus{outline:none}.chat-box:focus-within{border-color:var(--accent)}
+.chat-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-actions select{font-size:13px;border:1px solid var(--line);border-radius:8px;background:white;padding:5px;max-width:65%}
+</style>
+</head>
+<body>
+<div class="preview">
+  <div class="preview-head">
+    <strong>培训助手 · 界面预览</strong>
+    <div class="switch" role="group" aria-label="预览方案">
+      <button data-switch="sidebar">01 经典侧栏</button>
+      <button data-switch="glass">02 半透明侧栏</button>
+      <button data-switch="dock">03 顶部工作台</button>
+      <button data-switch="workspace">04 三栏工作台</button>
+    </div>
+  </div>
+  <div class="window" id="window" data-look="sidebar">
+    <div class="titlebar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>养老机构服务AI培训助手</div>
+    <aside>
+      <button class="workspace-close" data-close-drawer type="button" aria-label="关闭功能导航">关闭</button>
+      <div class="brand"><span class="mark" role="img" aria-label="养老机构服务AI培训助手标志">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 14.5c4.1-.6 7.7.5 11 3.2 3.3-2.7 6.9-3.8 11-3.2v9.7c-4.1-.7-7.7.3-11 2.8-3.3-2.5-6.9-3.5-11-2.8z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 20v6.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16 14.5l-4.5-4.3c-3-2.9 1.5-6.8 4.5-3.4 3-3.4 7.5.5 4.5 3.4z" fill="#abe7d8"/>
+        </svg>
+      </span><span>养老机构服务<small>AI培训助手</small></span></div>
+      <nav aria-label="功能导航"></nav>
+      <div class="account">预览账号 · 学员</div>
+    </aside>
+    <main id="main"></main>
+    <section class="workspace-side" aria-label="最近培训">
+      <button class="workspace-close" data-close-drawer type="button" aria-label="关闭最近培训">关闭</button>
+      <h2>最近培训</h2>
+      <div id="recent-courses"></div>
+    </section>
+    <button class="workspace-overlay" data-close-drawer type="button" aria-label="关闭侧栏" hidden></button>
+  </div>
+</div>
+<script>
+const modules=[
+  {id:'home',name:'首页',icon:'⌂'},
+  {id:'qa',name:'知识问答',icon:'问',copy:'查找养老服务工作中的答案'},
+  {id:'review',name:'培训回顾',icon:'学',copy:'按培训场次补学或复习'},
+  {id:'quiz',name:'测试夯实',icon:'练',copy:'通过单选和判断题巩固知识'}
+];
+const courses=[
+  ['认知障碍照护与行为支持','照料护理'],
+  ['突发事件、极端天气与业务连续性','后勤安全'],
+  ['小组服务、文娱活动与社会参与','社会工作']
+];
+const main=document.querySelector('main');
+const shell=document.querySelector('.window');
+const overlay=document.querySelector('.workspace-overlay');
+let page='home', category='', selected=0, keyword='', drawerOpener=null;
+let questionCategory='', chatHistory=[];
+function renderChat(){
+  main.innerHTML=`<section class="chat-view" aria-label="知识问答">
+    <header class="chat-top"><strong>知识问答</strong></header>
+    <div class="chat-log" role="log" aria-label="对话记录"></div>
+    <form class="chat-compose" id="sample-question"><div class="chat-box">
+      <textarea name="question" rows="2" required aria-label="工作问题" placeholder="输入工作中遇到的问题"></textarea>
+      <div class="chat-actions"><select name="category" aria-label="问题类别"><option value="">全部问题类别</option>${courses.map(([,name])=>`<option>${name}</option>`).join('')}</select><button class="primary" type="submit">发送 ↑</button></div>
+    </div></form>
+  </section>`;
+  main.querySelector('[name=category]').value=questionCategory;
+  const log=main.querySelector('.chat-log');
+  if(!chatHistory.length){
+    log.innerHTML='<div class="chat-greeting"><span class="badge" aria-hidden="true">AI</span><h2>今天想问什么？</h2><p>养老服务工作中有什么问题随时向我提问。</p></div>';
+  }
+  for(const entry of chatHistory){
+    const message=document.createElement('p');
+    message.className='chat-message '+entry.role;
+    message.setAttribute('aria-label',entry.role==='user'?'你':'培训助手');
+    message.textContent=entry.text;
+    log.append(message);
+  }
+  requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});
+}
+function setDrawer(value,opener){
+  if(value){
+    drawerOpener=opener;
+    shell.dataset.drawer=value;
+    overlay.hidden=false;
+    opener.setAttribute('aria-expanded','true');
+    shell.querySelector(value==='left'?'aside .workspace-close':'.workspace-side .workspace-close').focus();
+  }else{
+    delete shell.dataset.drawer;
+    overlay.hidden=true;
+    if(drawerOpener?.isConnected){drawerOpener.setAttribute('aria-expanded','false');drawerOpener.focus();}
+    drawerOpener=null;
+  }
+}
+const header=(title,copy)=>`<header><h1>${title}</h1><p>${copy}</p></header>`;
+function render(){
+  document.querySelector('nav').innerHTML=modules.map(m=>`<button data-page="${m.id}" aria-label="${m.name}" ${page===m.id?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span class="label">${m.name}</span></button>`).join('');
+  const rows=courses.map(([title,type],i)=> (!category||category===type)&&(!keyword||(title+type).toLowerCase().includes(keyword))?`<button class="course" data-course="${i}"><strong>${title}</strong><span class="category">${type}</span><span class="arrow">›</span></button>`:'').join('')||'<p class="empty">没有找到匹配课程。</p>';
+  const search=page==='review'||page==='quiz'?'<form class="course-search" id="workspace-search"><input class="workspace-search" name="keyword" type="search" aria-label="搜索培训课程" placeholder="搜索课程名称或类别"><button class="primary" type="submit">搜索</button></form>':'';
+  const list=`<section>${search}<div class="list-head"><h2>${page==='quiz'?'可练习课程':'培训课程'}</h2><select aria-label="按培训类别筛选"><option value="">全部类别</option>${courses.map(([,c])=>`<option ${category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="courses">${rows}</div></section>`;
+  if(page==='home') main.innerHTML=header('养老机构服务AI培训助手','查工作知识，回顾培训，练习重点。')+
+    '<div class="cards">'+modules.slice(1).map(m=>`<button class="card" data-page="${m.id}"><span class="badge">${m.icon}</span><strong>${m.name}</strong><p>${m.copy}</p></button>`).join('')+'</div>'+list;
+  if(page==='qa') renderChat();
+  if(page==='review'||page==='quiz') main.innerHTML=header(modules.find(m=>m.id===page).name,modules.find(m=>m.id===page).copy)+'<div style="margin-top:25px">'+list+'</div>';
+  if(page==='course') main.innerHTML=header(courses[selected][0],courses[selected][1])+'<div class="panel"><h2>课程概览</h2><p>从章节目录开始学习，完成后可以返回课程列表。</p><button class="primary" data-page="review">返回课程列表</button></div>';
+  if(page==='exercise') main.innerHTML=header(courses[selected][0],'试题预览')+'<form class="panel" id="sample-quiz"><h2>以下哪种交接记录更便于接班人跟进？</h2><label class="option"><input type="radio" name="answer" required value="1" style="width:auto"> 写明实际情况、接手人和待办事项</label><label class="option"><input type="radio" name="answer" value="0" style="width:auto"> 只记录“已处理”</label><button class="primary">提交</button><p role="status"></p></form>';
+  if(shell.dataset.look==='workspace'){
+    const toolbar=document.createElement('div');
+    toolbar.className='workspace-tools';
+    toolbar.innerHTML='<button class="workspace-toggle left-toggle" data-drawer="left" type="button" aria-expanded="false">导航</button><button class="workspace-toggle right-toggle" data-drawer="right" type="button" aria-expanded="false">最近培训</button>';
+    const content=document.createElement('div');
+    content.className='workspace-content';
+    content.append(...main.childNodes);
+    main.append(toolbar,content);
+  }
+  const searchInput=main.querySelector('.workspace-search');
+  if(searchInput)searchInput.value=keyword;
+}
+function setLook(value){
+  const look=['sidebar','glass','dock','workspace'].includes(value)?value:'sidebar';
+  setDrawer(null);
+  keyword='';
+  shell.dataset.look=look;
+  document.querySelectorAll('[data-switch]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.switch===look)));
+  render();
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.dataset.switch) location.hash=button.dataset.switch;
+  if(button.dataset.drawer) setDrawer(button.dataset.drawer,button);
+  if(button.hasAttribute('data-close-drawer')) setDrawer(null);
+  if(button.dataset.page){setDrawer(null);page=button.dataset.page;category='';keyword='';main.scrollTop=0;render();}
+  if(button.hasAttribute('data-course')){setDrawer(null);selected=Number(button.dataset.course);page=page==='quiz'&&!button.classList.contains('side-course')?'exercise':'course';main.scrollTop=0;render();}
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&shell.dataset.drawer)setDrawer(null);});
+main.addEventListener('scroll',()=>main.querySelector('.workspace-tools')?.classList.toggle('scrolled',main.scrollTop>=88));
+main.addEventListener('change',event=>{
+  if(event.target.matches('#sample-question select')){questionCategory=event.target.value;return;}
+  if(event.target.matches('.list-head select')){category=event.target.value;render();main.querySelector('.list-head select').focus();}
+});
+main.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing&&event.target.matches('#sample-question textarea')){
+    event.preventDefault();
+    event.target.form.requestSubmit();
+  }
+});
+main.addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.target;
+  if(form.id==='workspace-search'){
+    keyword=form.elements.keyword.value.trim().toLowerCase();
+    render();
+    main.querySelector('.workspace-search').focus();
+    return;
+  }
+  if(form.id==='sample-question'){
+    const question=form.elements.question.value.trim();
+    if(!question)return;
+    chatHistory.push({role:'user',text:question},{role:'assistant',text:'这是界面预览的示例回复。实际问答请使用主站。'});
+    render();
+    main.querySelector('textarea').focus({preventScroll:true});
+    return;
+  }
+  form.querySelector('[role=status]').textContent=new FormData(form).get('answer')==='1'?'回答正确。':'请再试一次。';
+});
+window.addEventListener('hashchange',()=>setLook(location.hash.slice(1)));
+document.querySelector('#recent-courses').innerHTML=courses.map(([title,category],i)=>`<button class="side-course" data-course="${i}"><strong>${title}</strong><small>${category}</small></button>`).join('');
+setLook(location.hash.slice(1));
+</script>
+</body>
+</html>

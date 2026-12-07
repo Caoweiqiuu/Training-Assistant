@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理列表 · 样式对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f5;color:#192735;font:15px system-ui,"Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6ba0ea;outline-offset:2px}.wrap{max-width:1300px;margin:auto;padding:36px 32px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top h1{font-size:36px;letter-spacing:-.045em;margin:0}.top p{color:#52687a;margin:8px 0 22px}.switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.switch button,.tabs button{border:1px solid #c8d5e0;padding:9px 14px;border-radius:9px;background:white;color:#263a4f}.switch button[aria-pressed=true]{background:#18354e;color:white;border-color:#18354e}.preview{--surface:#fff;--line:#dce5ed;--accent:#235dc4;--muted:#516779;--ink:#172837;--soft:#f2f6fa;background:var(--surface);color:var(--ink);border-radius:19px;border:1px solid var(--line);overflow:hidden;box-shadow:0 14px 44px #142c4314;min-height:520px}.preview[data-style=glass]{--surface:#182b49;--line:#476084;--accent:#a9d0ff;--muted:#bdcbe4;--ink:#f1f6ff;--soft:#294264;background:radial-gradient(ellipse at 100% 0,#355583,transparent 65%),#182b49}.preview[data-style=group]{--surface:#fffdf8;--line:#e7dfd0;--accent:#21584d;--soft:#f5efe4;--muted:#625e56}.preview[data-style=split]{--surface:#f9fdff;--line:#d6e7e8;--accent:#16635e;--soft:#e8f4f3}.preview[data-style=cards]{--surface:#f8f7ff;--line:#dedbf1;--accent:#5541a6;--soft:#eeebfc}.bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:17px 24px;border-bottom:1px solid var(--line)}.brand{font-weight:800;white-space:nowrap}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button,.tool,.more button,.listing button,.record{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:8px}.tabs button[aria-pressed=true],.tool:hover,.record[aria-pressed=true]{background:var(--soft);color:var(--accent)}.area{padding:24px}.heading,.tools,.actions,.recordline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:25px;margin:0}h3{margin:0 0 10px}.hint,.sub,.meta{color:var(--muted);font-size:13px}.heading p{margin:5px 0 0}.tools{margin:18px 0;justify-content:flex-start}.tools input,.tools select{padding:9px 11px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px}.tools input{width:min(280px,100%)}.count{margin-left:auto}.frame{border:1px solid var(--line);border-radius:12px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}td,th{padding:12px 15px;border-bottom:1px solid var(--line)}thead{background:var(--soft);color:var(--muted)}tr:last-child td{border-bottom:0}th:last-child,td:last-child{text-align:right}.tag{display:inline-block;background:var(--soft);padding:4px 8px;border-radius:6px;white-space:nowrap;font-size:12px;color:var(--accent)}.listing{display:grid;gap:13px}.recordline{flex-wrap:nowrap;padding:11px 13px;border-bottom:1px solid var(--line)}.recordline:last-child{border:0}.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.group h3{padding:10px 13px;background:var(--soft);margin:0;font-size:14px}.name{font-weight:700;overflow-wrap:anywhere}.sub{margin-top:4px}.glass .recordline{border:1px solid var(--line);background:#8fb4ef14;border-radius:12px;padding:11px 14px}.glass .recordline:hover{background:#8fb4ef27}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;display:grid;align-content:start;gap:11px;min-height:150px}.card .actions{margin-top:5px}.icon{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:9px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800}.split{display:grid;grid-template-columns:minmax(220px,1fr) 1.3fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}.rail{padding:9px;border-right:1px solid var(--line);display:grid;align-content:start;gap:5px}.record{text-align:left;width:100%}.detail{padding:22px}.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:10px;margin:18px 0}.detail dt{color:var(--muted)}.detail dd{margin:0}.actions{justify-content:flex-end}.more{position:relative;display:inline-block}.more summary{list-style:none;cursor:pointer;border:1px solid var(--line);padding:5px 10px;border-radius:8px}.more button{display:block;margin-top:4px}.empty{padding:24px;text-align:center;color:var(--muted)}dialog{width:min(440px,90vw);border:1px solid #cbd6df;border-radius:13px;padding:23px;color:#172837}dialog::backdrop{background:#0b1a3277}dialog button{padding:8px 14px;border:1px solid #bccbd7;border-radius:8px;background:#edf3f8}
+@media(max-width:720px){.wrap{padding:22px 12px}.area,.bar{padding:14px}.top h1{font-size:27px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--line);max-height:240px;overflow:auto}}@media(max-width:440px){.cards{grid-template-columns:1fr}.recordline{flex-wrap:wrap}}
+</style>
+<div class="wrap"><header class="top"><div><h1>管理列表样式对比</h1><p>切换方案，再查看课程、资料和账号列表。</p></div></header>
+<nav id="styles" class="switch" aria-label="样式方案"></nav>
+<section class="preview" id="preview"><div class="bar"><span class="brand">养老服务 · 管理后台</span><nav class="tabs" id="tabs" aria-label="管理模块"></nav></div><div class="area"><div class="heading"><div><h2 id="heading"></h2><p class="hint" id="hint"></p></div></div><div class="tools"><input id="query" type="search" placeholder="搜索名称或关联信息" aria-label="搜索"><select id="filter" aria-label="筛选"></select><span class="hint count" id="count"></span></div><div id="content"></div></div></section></div>
+<dialog id="dialog"><h3 id="dialog-title"></h3><p id="dialog-text"></p><form method="dialog"><button>关闭</button></form></dialog>
+<script>
+const styles=[['table','紧凑表格','对齐类别、日期与状态，适合快速扫读。'],['glass','深蓝玻璃','延续原有深色主题，统一行宽和操作位置。'],['group','分组目录','按类别或角色分组，先定位范围，再查看条目。'],['split','左右分栏','左侧选条目，右侧查看完整信息和操作。'],['cards','卡片网格','将标题、关联信息和状态集中在独立卡片。']];
+const categories=['照料护理','后勤安全','社会工作'];
+const names=['认知症照护与沟通','生活照料、进食观察与交接','跌倒风险识别与照护协作','安全事故处理流程与桌面推演','消防巡查与分区疏散演练','食堂食品安全与供餐追溯','活动开展原则与小组工作','入住适应与家庭沟通','个案服务、转介与专业记录'];
+const data=[
+ names.map((name,i)=>({name,group:categories[Math.floor(i/3)],meta:'2026-11-'+(27-i),status:(i%3+1)+' 份资料',icon:'课程'})),
+ names.map((name,i)=>({name:name+(i%3===1?' · 实操清单':' · 培训课件'),group:categories[Math.floor(i/3)],meta:name,status:i%4===2?'草稿':'已发布',icon:['PDF','DOCX','PPTX','XLSX'][i%4]})).concat({name:'值班联络与常见问题',group:'仅知识问答',meta:'独立资料',status:'已发布',icon:'PDF'}),
+ [['林晓','管理员','运营管理中心','linxiao'],['陈宁','普通用户','东区护理组','chenning'],['周敏','普通用户','后勤保障组','zhoumin'],['许悦','普通用户','社会工作组','xuyue'],['赵涵','管理员','总部培训中心','zhaohan']].map(([name,group,meta,status])=>({name,group,meta,status,icon:name.slice(-1)}))
+];
+const tabs=['课程管理','资料管理','账号管理'];
+const labels=[['类别','培训日期','关联资料'],['类别','关联场次','状态'],['角色','经营单元','账号']];
+const primary=['上传资料','预览正文','查看账号'];
+const secondary=['删除课程','删除资料','调整角色'];
+let style=0,tab=0,selection='';
+const $=id=>document.getElementById(id);
+const button=(label,key,value,pressed)=>'<button type="button" data-'+key+'="'+value+'"'+(pressed===undefined?'':' aria-pressed="'+pressed+'"')+'>'+label+'</button>';
+function actions(item){const i=data[tab].indexOf(item);return '<div class="actions">'+button(primary[tab],'action',i)+'<details class="more"><summary aria-label="更多操作">···</summary>'+button(secondary[tab],'action',i+':more')+'</details></div>'}
+function identity(item){return '<div><div class="name">'+item.name+'</div><div class="sub">'+item.meta+'</div></div>'}
+function tag(text){return '<span class="tag">'+text+'</span>'}
+function record(item){return '<div class="recordline">'+identity(item)+'<div>'+tag(item.status)+'</div>'+actions(item)+'</div>'}
+function draw(){
+ const keyword=$('query').value.trim().toLowerCase(), filter=$('filter').value;
+ const rows=data[tab].filter(item=>(!filter||item.group===filter)&&Object.values(item).some(value=>value.toLowerCase().includes(keyword)));
+ $('count').textContent=rows.length+' 条';
+ if(!rows.length){$('content').innerHTML='<div class="empty">暂无匹配条目</div>';return;}
+ if(style===0){$('content').innerHTML='<div class="frame"><table><thead><tr><th>名称</th>'+labels[tab].map(x=>'<th>'+x+'</th>').join('')+'<th>操作</th></tr></thead><tbody>'+rows.map(x=>'<tr><td class="name">'+x.name+'</td><td>'+tag(x.group)+'</td><td>'+x.meta+'</td><td>'+x.status+'</td><td>'+actions(x)+'</td></tr>').join('')+'</tbody></table></div>';return;}
+ if(style===1){$('content').innerHTML='<div class="listing glass">'+rows.map(x=>'<div class="recordline"><span class="icon">'+x.icon+'</span>'+identity(x)+tag(x.group)+tag(x.status)+actions(x)+'</div>').join('')+'</div>';return;}
+ if(style===2){$('content').innerHTML='<div class="listing">'+[...new Set(rows.map(i=>i.group))].map(group=>'<section class="group"><h3>'+group+' · '+rows.filter(x=>x.group===group).length+'</h3>'+rows.filter(x=>x.group===group).map(record).join('')+'</section>').join('')+'</div>';return;}
+ if(style===3){
+  const item=rows.find(row=>row.name===selection)||rows[0];selection=item.name;
+  $('content').innerHTML='<div class="split"><div class="rail">'+rows.map(x=>'<button class="record" type="button" data-record="'+data[tab].indexOf(x)+'" aria-pressed="'+(item===x)+'">'+identity(x)+'</button>').join('')+'</div><div class="detail"><span class="icon">'+item.icon+'</span><h3>'+item.name+'</h3><dl>'+[item.group,item.meta,item.status].map((value,i)=>'<dt>'+labels[tab][i]+'</dt><dd>'+value+'</dd>').join('')+'</dl>'+actions(item)+'</div></div>';return;
+ }
+ $('content').innerHTML='<div class="cards">'+rows.map(x=>'<article class="card"><div class="recordline"><span class="icon">'+x.icon+'</span>'+tag(x.group)+'</div>'+identity(x)+'<div class="meta">'+x.status+'</div>'+actions(x)+'</article>').join('')+'</div>';
+}
+function refresh(reset){
+ $('styles').innerHTML=styles.map((s,i)=>button(s[1],'style',i,style===i)).join('');
+ $('tabs').innerHTML=tabs.map((n,i)=>button(n,'tab',i,tab===i)).join('');
+ $('preview').dataset.style=styles[style][0];$('heading').textContent=tabs[tab];$('hint').textContent=styles[style][2];
+ if(reset){$('query').value='';$('filter').innerHTML='<option value="">'+(tab===2?'全部角色':'全部类别')+'</option>'+[...new Set(data[tab].map(x=>x.group))].map(x=>'<option>'+x+'</option>').join('');}
+ draw();
+}
+$('query').addEventListener('input',draw);$('filter').addEventListener('change',draw);
+document.addEventListener('click',e=>{
+ const x=e.target.closest('button');if(!x)return;
+ if(x.dataset.style!==undefined){style=Number(x.dataset.style);refresh(false);document.querySelector('[data-style="'+style+'"][aria-pressed]').focus();}
+ if(x.dataset.tab!==undefined){tab=Number(x.dataset.tab);selection='';refresh(true);document.querySelector('[data-tab="'+tab+'"]').focus();}
+ if(x.dataset.record!==undefined){selection=data[tab][Number(x.dataset.record)].name;draw();document.querySelector('[data-record="'+x.dataset.record+'"]').focus();}
+ if(x.dataset.action!==undefined){const [i,more]=x.dataset.action.split(':');$('dialog-title').textContent=more?secondary[tab]:primary[tab];$('dialog-text').textContent=data[tab][i].name+' · 样式预览使用演示数据。';$('dialog').showModal();}
+});
+refresh(true);
+</script></html>

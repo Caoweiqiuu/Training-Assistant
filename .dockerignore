@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!server.mjs
+!ai-services.mjs
+!emergency.mjs
+!training.mjs
+!library.mjs
+!extract-material.py
+!public/
+!public/**
